@@ -46,13 +46,61 @@
     nav.main a { color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 500; }
     nav.main a:hover { color: var(--navy); }
 
+    /* Portal strip */
+    .portal-strip {
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #f8fafb 0%, var(--paper) 100%);
+      padding: 36px 0 40px;
+    }
+    .portal-strip .wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(140px, 200px));
+      gap: 18px;
+    }
+
     /* Hero */
-    .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
+    .hero { padding: 56px 0 56px; border-bottom: 1px solid var(--line); }
     .hero .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
     .eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); margin: 0 0 14px; }
     h1 { font-family: var(--serif); font-weight: 600; font-size: 44px; line-height: 1.12; margin: 0 0 20px; letter-spacing: -.3px; }
     .lead { font-size: 18px; color: var(--ink-2); margin: 0 0 30px; max-width: 34rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px; }
+    .portal-block {
+      display: flex; flex-direction: column; justify-content: space-between;
+      aspect-ratio: 1;
+      padding: 22px 20px 20px;
+      border-radius: 14px;
+      text-decoration: none; color: #fff;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,.15) inset,
+        0 14px 40px -18px rgba(27,36,48,.45);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .portal-block:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,.18) inset,
+        0 22px 48px -16px rgba(27,36,48,.5);
+      color: #fff;
+    }
+    .portal-block:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+    .portal-name {
+      font-family: var(--serif); font-weight: 600; font-size: 30px;
+      line-height: 1.1; letter-spacing: .01em;
+    }
+    .portal-go {
+      font-size: 13px; font-weight: 500; letter-spacing: .02em;
+      opacity: .92;
+    }
+    .portal-go::after { content: " →"; }
+    .portal-block.plew {
+      background: linear-gradient(148deg, #22a08d 0%, var(--teal) 42%, #125a4f 100%);
+    }
+    .portal-block.maplew {
+      background: linear-gradient(148deg, #4a86c5 0%, var(--navy) 42%, #153a66 100%);
+    }
+    .portal-block.maplew .portal-name { font-size: 27px; }
     .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 6px; font-size: 15px; font-weight: 600; text-decoration: none; border: 1px solid transparent; }
     .btn.primary { background: var(--teal); color: #fff; }
     .btn.primary:hover { background: #156657; }
@@ -140,6 +188,9 @@
       .team { grid-template-columns: 1fr; }
       h1 { font-size: 34px; }
       section { padding: 56px 0; }
+      .portal-strip .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 360px; }
+      .portal-name { font-size: 26px; }
+      .portal-block.maplew .portal-name { font-size: 24px; }
     }
   </style>
 </head>
@@ -159,6 +210,19 @@
 </header>
 
 <main>
+  <div class="portal-strip" aria-label="Projects">
+    <div class="wrap">
+      <a class="portal-block plew" href="https://lensprague.com/PLeW/">
+        <span class="portal-name">PLeW</span>
+        <span class="portal-go">Open editor</span>
+      </a>
+      <a class="portal-block maplew" href="https://lensprague.com/maplew/">
+        <span class="portal-name">Maplew</span>
+        <span class="portal-go">Open editor</span>
+      </a>
+    </div>
+  </div>
+
   <!-- HERO -->
   <div class="hero">
     <div class="wrap grid">
@@ -167,7 +231,6 @@
         <h1>Interactive exploration of multidimensional data</h1>
         <p class="lead">PLeW is a browser-based tool for looking at record-level data. Map any column to grid, panels, colour or shape, open any point to see its full record, correct labels with a logged history, and share your exact view.</p>
         <div class="actions">
-          <a class="btn primary" href="https://lensprague.com/PLeW/">Open the live editor →</a>
           <a class="btn secondary" href="https://tinyurl.com/yyjubnv3">Watch the screencast</a>
         </div>
         <p class="meta">Runs in the browser, nothing to install. Your data stays on your machine.</p>

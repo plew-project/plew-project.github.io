@@ -385,7 +385,7 @@
       <div class="section-head">
         <p class="eyebrow">Team</p>
         <h2>Who builds PLeW</h2>
-        <p>Listed in alphabetical order.</p>
+        <p>Order shuffles on each visit.</p>
       </div>
       <div class="team">
         <div class="person"><div class="name">Francesco Cangemi</div><div class="aff">The University of Tokyo</div><a href="mailto:cangemi@g.ecc.u-tokyo.ac.jp">cangemi@g.ecc.u-tokyo.ac.jp</a></div>
@@ -401,6 +401,21 @@
     <div><a href="https://github.com/plew-project">github.com/plew-project</a></div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var team = document.querySelector(".team");
+  if (!team) return;
+  var people = Array.prototype.slice.call(team.children);
+  for (var i = people.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = people[i];
+    people[i] = people[j];
+    people[j] = tmp;
+  }
+  people.forEach(function (el) { team.appendChild(el); });
+})();
+</script>
 
 </body>
 </html>

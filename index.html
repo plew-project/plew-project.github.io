@@ -162,11 +162,20 @@
     .case .src { font-size: 14px; color: var(--ink-3); margin-bottom: 16px; }
 
     /* Publications & citation */
+    .pub-group { margin-top: 40px; }
+    .pub-group:first-of-type { margin-top: 0; }
+    .pub-group h3 { font-family: var(--serif); font-size: 22px; margin: 0 0 8px; }
+    .pub-list { margin-top: 8px; }
     .pub { padding: 18px 0; border-bottom: 1px solid var(--line); }
-    .pub .title { font-family: var(--serif); font-size: 19px; font-weight: 600; }
-    .pub .who { color: var(--ink-2); font-size: 15px; }
-    .pub .venue { color: var(--ink-3); font-size: 14px; font-style: italic; }
-    pre.bib { background: var(--ink); color: #e6edf3; font-family: var(--mono); font-size: 13px; line-height: 1.55; padding: 20px 22px; border-radius: 8px; overflow-x: auto; margin: 24px 0 0; }
+    .pub:last-child { border-bottom: 0; }
+    .pub .title { font-family: var(--serif); font-size: 19px; font-weight: 600; margin-bottom: 6px; }
+    .pub .who { color: var(--ink-2); font-size: 15px; margin-bottom: 4px; }
+    .pub .venue { color: var(--ink-3); font-size: 14.5px; }
+    .pub .status { font-weight: 600; color: var(--teal); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 6px; }
+    .cite-block { margin-top: 48px; }
+    .cite-block h3 { font-family: var(--serif); font-size: 22px; margin: 0 0 10px; }
+    .cite-block p { color: var(--ink-2); font-size: 15px; margin: 0 0 12px; max-width: 40rem; }
+    pre.bib { background: var(--ink); color: #e6edf3; font-family: var(--mono); font-size: 13px; line-height: 1.55; padding: 20px 22px; border-radius: 8px; overflow-x: auto; margin: 0; }
     .todo { color: #f2c46d; }
 
     /* Team */
@@ -376,6 +385,84 @@
       <div class="section-head">
         <p class="eyebrow">Publications</p>
         <h2>Papers and citation</h2>
+      </div>
+
+      <div class="pub-group">
+        <h3>Publications about PLeW</h3>
+        <div class="pub-list">
+          <article class="pub">
+            <p class="status">In press</p>
+            <div class="title">Collaborative exploration of complex data landscapes with PLeW</div>
+            <div class="who">Cangemi, F., L. Sprague &amp; F. Same</div>
+            <div class="venue"><em>Oral Archives Journal</em>, 3.</div>
+          </article>
+          <article class="pub">
+            <p class="status">In press</p>
+            <div class="title">PLeW-NLG: Interactive exploration of human evaluation data across NLG tasks</div>
+            <div class="who">Same, F., L. Sprague &amp; F. Cangemi</div>
+            <div class="venue">Proceedings of the 19th International Conference on Natural Language Generation (INLG 2026), Utrecht, the Netherlands, October 2026, pp.&nbsp;1–4.</div>
+          </article>
+        </div>
+      </div>
+
+      <div class="pub-group">
+        <h3>Publications using PLeW</h3>
+        <div class="pub-list">
+          <article class="pub">
+            <p class="status">In press</p>
+            <div class="title">Polar question intonation in Persian spontaneous speech: A multidimensional approach</div>
+            <div class="who">Taheri-Ardali, M., F. Cangemi, F. Same &amp; M. Grice</div>
+            <div class="venue"><em>Journal of Connected Speech</em>, 2(3).</div>
+          </article>
+          <article class="pub">
+            <p class="status">In press</p>
+            <div class="title">For an ecological account of Parkinsonian speech</div>
+            <div class="who">Cangemi, F., J. Ellinger, C. Hallman, H. Masuda &amp; L. Sprague</div>
+            <div class="venue">Proceedings of the 6th International Symposium on Applied Phonetics (ISAP 2026), Hiroshima, September 2026.</div>
+          </article>
+        </div>
+      </div>
+
+      <div class="cite-block">
+        <h3>BibTeX</h3>
+        <p>Entry keys and metadata for the papers above. Update volume, pages, and DOI when each paper is published.</p>
+        <pre class="bib">@article{cangemi2026plew_oaj,
+  author  = {Cangemi, Francesco and Sprague, Leonard and Same, Fahime},
+  title   = {Collaborative Exploration of Complex Data Landscapes with {PLeW}},
+  journal = {Oral Archives Journal},
+  volume  = {3},
+  note    = {in press}
+}
+
+@inproceedings{same2026plew_nlg,
+  author    = {Same, Fahime and Sprague, Leonard and Cangemi, Francesco},
+  title     = {{PLeW-NLG}: Interactive Exploration of Human Evaluation Data across {NLG} Tasks},
+  booktitle = {Proceedings of the 19th International Conference on Natural Language Generation},
+  address   = {Utrecht, The Netherlands},
+  month     = oct,
+  year      = {2026},
+  pages     = {1--4},
+  note      = {in press}
+}
+
+@article{taheriardali2026persian_polar,
+  author  = {Taheri-Ardali, Milad and Cangemi, Francesco and Same, Fahime and Grice, Martine},
+  title   = {Polar Question Intonation in {Persian} Spontaneous Speech: A Multidimensional Approach},
+  journal = {Journal of Connected Speech},
+  volume  = {2},
+  number  = {3},
+  note    = {in press}
+}
+
+@inproceedings{cangemi2026parkinson_ecological,
+  author    = {Cangemi, Francesco and Ellinger, Julia and Hallman, Christian and Masuda, Haruka and Sprague, Leonard},
+  title     = {For an Ecological Account of Parkinsonian Speech},
+  booktitle = {Proceedings of the 6th International Symposium on Applied Phonetics},
+  address   = {Hiroshima, Japan},
+  month     = sep,
+  year      = {2026},
+  note      = {in press}
+}</pre>
       </div>
     </div>
   </section>
